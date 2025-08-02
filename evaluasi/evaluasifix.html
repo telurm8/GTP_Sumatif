@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Transformasi Geometri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        header {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .logo-container {
+            display: inline-block;              /* Supaya background-nya mengikuti ukuran logo */
+            background-color: #ffffff;         /* Warna latar belakang di belakang logo */
+            padding: 0px;                     /* Jarak di sekitar logo */
+            border-radius: 10px;               /* Biar agak membulat */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* Bayangan halus */
+        }
+
+        .header-logo {
+            height: 80px;                      /* Ukuran logo */
+            display: block;
+        }
+        
+        .math-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .question-enter {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .option-hover:hover {
+            transform: translateX(5px);
+            transition: all 0.3s ease;
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
+    <header>
+    <div class="logo-container">
+      <img src="lg.png" alt="Logo Header" class="header-logo">
+    </div>
+    </header>
+    <!-- Halaman Utama -->
+    <div id="homePage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="text-center max-w-2xl mx-auto">
+            <!-- Ikon Matematika Floating -->
+            <div class="flex justify-center space-x-8 mb-8">
+                <div class="math-icon text-6xl">📐</div>
+                <div class="math-icon text-6xl" style="animation-delay: 0.5s;">📊</div>
+                <div class="math-icon text-6xl" style="animation-delay: 1s;">🔢</div>
+            </div>
+            
+            <h1 class="text-5xl font-bold text-gray-800 mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                GTP-Sumatif
+            </h1>
+            
+            <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                Tentang refleksi, translasi, rotasi, dan dilatasi
+            </p>
+            
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="text-center p-4 bg-purple-100 rounded-lg">
+                        <div class="text-2xl mb-2">🪞</div>
+                        <div class="text-sm font-medium text-purple-700">Refleksi</div>
+                    </div>
+                    <div class="text-center p-4 bg-blue-100 rounded-lg">
+                        <div class="text-2xl mb-2">↗️</div>
+                        <div class="text-sm font-medium text-blue-700">Translasi</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-100 rounded-lg">
+                        <div class="text-2xl mb-2">🔄</div>
+                        <div class="text-sm font-medium text-green-700">Rotasi</div>
+                    </div>
+                    <div class="text-center p-4 bg-yellow-100 rounded-lg">
+                        <div class="text-2xl mb-2">🔍</div>
+                        <div class="text-sm font-medium text-yellow-700">Dilatasi</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="showGuide()" class="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white font-semibold py-4 px-8 rounded-full text-lg shadow-lg transform hover:scale-105 transition-all duration-300">
+                    📖 Panduan Penggunaan
+                </button>
+                <button onclick="startEvaluation()" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-4 px-12 rounded-full text-xl shadow-lg transform hover:scale-105 transition-all duration-300">
+                    🚀 Mulai Evaluasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Soal -->
+    <div id="questionPage" class="hidden min-h-screen p-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header dengan Progress -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-800">GTP-Sumatif</h2>
+                    <div class="text-lg font-semibold text-blue-600">
+                        Soal <span id="currentQuestion">1</span> dari 8
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progressBar" class="progress-bar bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" style="width: 12.5%"></div>
+                </div>
+            </div>
+
+            <!-- Soal -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <div id="questionContent" class="question-enter">
+                    <!-- Konten soal akan diisi oleh JavaScript -->
+                </div>
+                
+                <div class="mt-8 flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <button id="backButton" onclick="previousQuestion()" class="bg-gradient-to-r from-gray-400 to-gray-500 hover:from-gray-500 hover:to-gray-600 text-white font-semibold py-3 px-6 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            ← Kembali
+                        </button>
+                        <div class="text-sm text-gray-500">
+                            <span id="questionType"></span>
+                        </div>
+                    </div>
+                    <button id="nextButton" onclick="nextQuestion()" class="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Selanjutnya →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Panduan -->
+    <div id="guidePage" class="hidden min-h-screen p-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">📖 Panduan Penggunaan Media</h2>
+                    <p class="text-lg text-gray-600">Pelajari cara menggunakan media GTP-Sumatif</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Cara Menggunakan -->
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-4 flex items-center">
+                            🎯 Cara Menggunakan
+                        </h3>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-blue-200 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
+                                <p>Klik tombol "Mulai Evaluasi" untuk memulai</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-blue-200 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
+                                <p>Baca soal dengan teliti dan pilih jawaban yang tepat</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-blue-200 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
+                                <p>Gunakan tombol "Kembali" dan "Selanjutnya" untuk berpindah halaman</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-blue-200 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">4</span>
+                                <p>Lihat hasil dan skor Anda di akhir evaluasi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Materi yang Diujikan -->
+                    <div class="bg-purple-50 rounded-xl p-6">
+                        <h3 class="text-2xl font-bold text-purple-800 mb-4 flex items-center">
+                            📚 Materi yang Diujikan
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🪞</span>
+                                <div>
+                                    <h4 class="font-semibold text-purple-700">Refleksi</h4>
+                                    <p class="text-sm text-gray-600">Pencerminan terhadap sumbu atau garis</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">↗️</span>
+                                <div>
+                                    <h4 class="font-semibold text-blue-700">Translasi</h4>
+                                    <p class="text-sm text-gray-600">Perpindahan titik atau bangun</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🔄</span>
+                                <div>
+                                    <h4 class="font-semibold text-green-700">Rotasi</h4>
+                                    <p class="text-sm text-gray-600">Perputaran terhadap titik pusat</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🔍</span>
+                                <div>
+                                    <h4 class="font-semibold text-yellow-700">Dilatasi</h4>
+                                    <p class="text-sm text-gray-600">Pembesaran atau pengecilan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips dan Fitur -->
+                <div class="mt-8 grid md:grid-cols-2 gap-8">
+                    <div class="bg-green-50 rounded-xl p-6">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                            💡 Tips Mengerjakan
+                        </h3>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start space-x-2">
+                                <span class="text-green-600">✓</span>
+                                <span>Baca soal dengan teliti, terutama soal cerita</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-green-600">✓</span>
+                                <span>Perhatikan koordinat awal dan transformasi yang diminta</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-green-600">✓</span>
+                                <span>Gunakan tombol kembali untuk meninjau jawaban</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-green-600">✓</span>
+                                <span>Jangan terburu-buru, waktu tidak dibatasi</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-xl p-6">
+                        <h3 class="text-2xl font-bold text-yellow-800 mb-4 flex items-center">
+                            ⚡ Fitur Media
+                        </h3>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start space-x-2">
+                                <span class="text-yellow-600">★</span>
+                                <span>8 soal dengan 2 tipe per materi</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-yellow-600">★</span>
+                                <span>Progress bar untuk melihat kemajuan</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-yellow-600">★</span>
+                                <span>Navigasi maju-mundur antar soal</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-yellow-600">★</span>
+                                <span>Skor detail per kategori transformasi</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <button onclick="closeGuide()" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg transform hover:scale-105 transition-all duration-300">
+                        ✅ Mengerti, Mulai Evaluasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Hasil -->
+    <div id="resultPage" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-xl p-12">
+                <div id="resultIcon" class="text-8xl mb-6">🎉</div>
+                
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Evaluasi Selesai!</h2>
+                
+                <div class="bg-gradient-to-r from-blue-100 to-purple-100 rounded-xl p-8 mb-6">
+                    <div class="text-6xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2" id="finalScore">
+                        85
+                    </div>
+                    <div class="text-xl text-gray-600">Skor Anda</div>
+                </div>
+                
+                <div id="motivationMessage" class="text-xl text-gray-700 mb-8 font-medium">
+                    Bagus! Tetap semangat belajar!
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <div class="text-lg font-bold text-purple-600" id="reflectionScore">2/2</div>
+                        <div class="text-sm text-gray-600">Refleksi</div>
+                    </div>
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="text-lg font-bold text-blue-600" id="translationScore">2/2</div>
+                        <div class="text-sm text-gray-600">Translasi</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <div class="text-lg font-bold text-green-600" id="rotationScore">2/2</div>
+                        <div class="text-sm text-gray-600">Rotasi</div>
+                    </div>
+                    <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                        <div class="text-lg font-bold text-yellow-600" id="dilationScore">2/2</div>
+                        <div class="text-sm text-gray-600">Dilatasi</div>
+                    </div>
+                </div>
+                
+                <button onclick="restartEvaluation()" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-4 px-12 rounded-full text-xl shadow-lg transform hover:scale-105 transition-all duration-300">
+                    🔄 Coba Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let score = 0;
+        let categoryScores = {
+            translation: 0,
+            rotation: 0,
+            dilation: 0,
+            reflection: 0
+        };
+
+        const questions = [
+            // Soal Refleksi
+            {
+                type: "Refleksi",
+                question: "Titik T(5, -2) direfleksikan terhadap sumbu x. Koordinat bayangan T' adalah...",
+                options: [
+                    "A. (5, 2)",
+                    "B. (-5, -2)",
+                    "C. (-5, 2)",
+                    "D. (5, -2)"
+                ],
+                correct: 0,
+                category: "reflection"
+            },
+            {
+                type: "Refleksi",
+                question: "Seorang arsitek mendesain taman berbentuk segitiga dengan titik sudut A(2, 3), B(6, 1), dan C(4, 5). Untuk membuat desain yang simetris, ia ingin membuat bayangan taman tersebut dengan merefleksikan terhadap garis y = x. Koordinat titik A' setelah refleksi adalah...",
+                options: [
+                    "A. (3, 2)",
+                    "B. (-2, -3)",
+                    "C. (2, -3)",
+                    "D. (-3, 2)"
+                ],
+                correct: 0,
+                category: "reflection"
+            },
+            // Soal Translasi
+            {
+                type: "Translasi",
+                question: "Titik A(3, 2) ditranslasi oleh vektor T(4, -1). Koordinat bayangan titik A adalah...",
+                options: [
+                    "A. (7, 1)",
+                    "B. (7, 3)", 
+                    "C. (-1, 3)",
+                    "D. (1, 1)"
+                ],
+                correct: 0,
+                category: "translation"
+            },
+            {
+                type: "Translasi",
+                question: "Sebuah robot bergerak di bidang koordinat. Posisi awal robot di titik P(5, 3). Robot tersebut menerima perintah untuk bergerak 4 satuan ke kiri dan 2 satuan ke atas. Jika gerakan robot ini dinyatakan sebagai translasi, maka posisi akhir robot adalah...",
+                options: [
+                    "A. (1, 5)",
+                    "B. (9, 5)",
+                    "C. (1, 1)",
+                    "D. (9, 1)"
+                ],
+                correct: 0,
+                category: "translation"
+            },
+            // Soal Rotasi
+            {
+                type: "Rotasi",
+                question: "Titik P(4, 0) dirotasi 90° berlawanan arah jarum jam terhadap titik pusat O(0, 0). Koordinat bayangan P' adalah...",
+                options: [
+                    "A. (0, 4)",
+                    "B. (-4, 0)",
+                    "C. (0, -4)",
+                    "D. (4, 0)"
+                ],
+                correct: 0,
+                category: "rotation"
+            },
+            {
+                type: "Rotasi",
+                question: "Sebuah kincir angin memiliki baling-baling dengan ujung di titik K(8, 0) relatif terhadap pusat kincir di O(0, 0). Ketika angin bertiup, kincir berputar 90° searah jarum jam. Posisi ujung baling-baling setelah berputar adalah...",
+                options: [
+                    "A. (0, -8)",
+                    "B. (0, 8)",
+                    "C. (-8, 0)",
+                    "D. (8, 0)"
+                ],
+                correct: 0,
+                category: "rotation"
+            },
+            // Soal Dilatasi
+            {
+                type: "Dilatasi",
+                question: "Titik R(6, 8) didilatasi dengan pusat O(0, 0) dan faktor skala 1/2. Koordinat bayangan R' adalah...",
+                options: [
+                    "A. (3, 4)",
+                    "B. (12, 16)",
+                    "C. (6, 4)",
+                    "D. (3, 8)"
+                ],
+                correct: 0,
+                category: "dilation"
+            },
+            {
+                type: "Dilatasi",
+                question: "Seorang fotografer menggunakan lensa zoom untuk memperbesar objek foto. Sebuah objek pada foto berada di koordinat M(4, 6). Jika lensa memberikan efek pembesaran 2,5 kali dengan pusat di O(0, 0), maka koordinat objek pada hasil foto adalah...",
+                options: [
+                    "A. (10, 15)",
+                    "B. (6.5, 8.5)",
+                    "C. (1.6, 2.4)",
+                    "D. (4, 15)"
+                ],
+                correct: 0,
+                category: "dilation"
+            }
+        ];
+
+        function showGuide() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('guidePage').classList.remove('hidden');
+        }
+
+        function closeGuide() {
+            document.getElementById('guidePage').classList.add('hidden');
+            document.getElementById('questionPage').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function startEvaluation() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('questionPage').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            const questionContent = document.getElementById('questionContent');
+            
+            questionContent.innerHTML = `
+                <div class="mb-6">
+                    <div class="inline-block bg-gradient-to-r from-blue-100 to-purple-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                        📚 ${question.type}
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-800 leading-relaxed">
+                        ${question.question}
+                    </h3>
+                </div>
+                
+                <div class="space-y-3">
+                    ${question.options.map((option, index) => `
+                        <label class="option-hover flex items-center p-4 bg-gray-50 hover:bg-blue-50 rounded-xl cursor-pointer border-2 border-transparent hover:border-blue-200 transition-all duration-300">
+                            <input type="radio" name="answer" value="${index}" class="mr-4 w-5 h-5 text-blue-600" onchange="enableNext()" ${userAnswers[currentQuestionIndex] === index ? 'checked' : ''}>
+                            <span class="text-lg text-gray-700">${option}</span>
+                        </label>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('questionType').textContent = `Materi: ${question.type}`;
+            
+            // Enable/disable buttons based on current state
+            document.getElementById('backButton').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextButton').disabled = userAnswers[currentQuestionIndex] === undefined;
+            
+            // Update progress bar
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function enableNext() {
+            document.getElementById('nextButton').disabled = false;
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+            if (!selectedAnswer) return;
+            
+            const answerValue = parseInt(selectedAnswer.value);
+            
+            // Store the answer (update if already exists)
+            const previousAnswer = userAnswers[currentQuestionIndex];
+            userAnswers[currentQuestionIndex] = answerValue;
+            
+            // Update score only if this is a new answer or changed answer
+            const question = questions[currentQuestionIndex];
+            
+            // Remove previous score if answer was changed
+            if (previousAnswer !== undefined) {
+                if (previousAnswer === question.correct) {
+                    score--;
+                    categoryScores[question.category]--;
+                }
+            }
+            
+            // Add new score
+            if (answerValue === question.correct) {
+                score++;
+                categoryScores[question.category]++;
+            }
+            
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('questionPage').classList.add('hidden');
+            document.getElementById('resultPage').classList.remove('hidden');
+            
+            const finalScore = Math.round((score / questions.length) * 100);
+            document.getElementById('finalScore').textContent = finalScore;
+            
+            // Update category scores
+            document.getElementById('reflectionScore').textContent = `${categoryScores.reflection}/2`;
+            document.getElementById('translationScore').textContent = `${categoryScores.translation}/2`;
+            document.getElementById('rotationScore').textContent = `${categoryScores.rotation}/2`;
+            document.getElementById('dilationScore').textContent = `${categoryScores.dilation}/2`;
+            
+            // Set motivation message and icon
+            let message, icon;
+            if (finalScore >= 90) {
+                message = "Luar biasa! Anda menguasai transformasi geometri dengan sangat baik! 🌟";
+                icon = "🏆";
+            } else if (finalScore >= 75) {
+                message = "Bagus! Tetap semangat belajar dan tingkatkan lagi! 💪";
+                icon = "🎉";
+            } else if (finalScore >= 60) {
+                message = "Cukup baik! Pelajari lagi materi yang masih kurang ya! 📚";
+                icon = "👍";
+            } else {
+                message = "Ayo coba lagi! Jangan menyerah, terus belajar! 🚀";
+                icon = "💪";
+            }
+            
+            document.getElementById('motivationMessage').textContent = message;
+            document.getElementById('resultIcon').textContent = icon;
+        }
+
+        function restartEvaluation() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            score = 0;
+            categoryScores = {
+                translation: 0,
+                rotation: 0,
+                dilation: 0,
+                reflection: 0
+            };
+            
+            document.getElementById('resultPage').classList.add('hidden');
+            document.getElementById('homePage').classList.remove('hidden');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'968b53a441dbfd80',t:'MTc1NDExNDEzMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
